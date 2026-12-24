@@ -1,0 +1,32 @@
+/* Neon Night: dark theme (purple night, neon pink / cyan accents) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0b0a1a;
+  --color-surface: #15122e;
+  --color-primary: #9d4edd;
+  --color-primary-hover: #b36af0;
+  --color-heading: #f6f1ff;
+  --color-text: #d3cdf0;
+  --color-text-muted: #9a93c0;
+  --color-border: #2d2756;
+  --color-border-strong: #43397a;
+  --color-banner: #1b1545;
+  --color-banner-border: #3a2d7a;
+  --color-tint: #1d1748;
+  --color-warm: #2b1838;
+  --color-warm-border: #4d2a63;
+  --color-fire: #ff9f45;
+  --color-fire-soft: #3a2218;
+  --color-ice: #35e0ff;
+  --color-ice-soft: #0f2c3d;
+  --color-saved: #ff5cc8;
+  --color-focus: #35e0ff;
+  --color-overlay: rgba(4, 2, 16, 0.72);
+  --shadow-card: 4px 4px 0 rgba(255, 60, 172, 0.22);
+  --shadow-hover: 0 0 0 1px #35e0ff, 0 0 22px rgba(53, 224, 255, 0.35);
+}
+.theme-toggle {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50;
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: var(--color-surface); color: var(--color-heading); border: 1px solid var(--color-border-strong);
+}
