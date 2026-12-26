@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 /// DEVELOPMENT ONLY: a test member the app signs in as by itself, so you can react, reply and save
 /// without using the sign-in screens. If the account does not exist yet, the app creates it on the first run.
 ///
@@ -8,7 +6,7 @@ import 'package:flutter/foundation.dart';
 class DevAccount {
   DevAccount._();
 
-  static const bool enabled = kDebugMode || bool.fromEnvironment('DEV_AUTO_LOGIN', defaultValue: false);
+  static const bool enabled = bool.fromEnvironment('DEV_AUTO_LOGIN', defaultValue: false);
 
   static const String name = 'Mobile Tester';
   static const String username = 'mobile.tester';
