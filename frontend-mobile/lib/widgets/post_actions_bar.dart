@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../config/app_theme.dart';
@@ -56,6 +57,12 @@ class _PostActionsBarState extends State<PostActionsBar> {
     final api = context.read<BrightIdeasApi>();
     final messenger = ScaffoldMessenger.of(context);
     if (!await _requireSignIn('react to ideas')) return;
+    SystemSound.play(SystemSoundType.click);
+    if (post.viewerReaction == type) {
+      HapticFeedback.selectionClick();
+    } else {
+      HapticFeedback.lightImpact();
+    }
     if (mounted) setState(() => _reacting = true);
     try {
       final updated = post.viewerReaction == type

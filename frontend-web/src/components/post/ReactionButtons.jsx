@@ -4,6 +4,7 @@ import { useReactions } from '../../hooks/usePost';
 import EngagementModal from '../credits/EngagementModal';
 import AnimatedCount from '../common/AnimatedCount';
 import { useTranslation } from 'react-i18next';
+import { playReactionSound } from '../../utils/sound';
 
 // Icons follow the design reference. Change them here only.
 const REACTIONS = [
@@ -24,7 +25,10 @@ export default function ReactionButtons({ post }) {
           type="button"
           className={`reaction reaction--${style} ${activeReaction === id ? 'is-active' : ''}`}
           aria-pressed={activeReaction === id}
-          onClick={() => toggleReaction(id)}
+          onClick={() => {
+            playReactionSound(id, activeReaction !== id);
+            toggleReaction(id);
+          }}
           disabled={isDisabled}
           title={isDisabled ? t('Reactions are turned off for this idea') : undefined}
         >
