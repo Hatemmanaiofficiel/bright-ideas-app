@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1240" width="1100" height="1240" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <style>
+      .title { font-size: 26px; font-weight: 700; fill: #111827; text-anchor: middle; }
+      .group-box { fill: #eef2ff; stroke: #818cf8; stroke-width: 1.5; rx: 10; }
+      .mobile-box { fill: #ecfdf5; stroke: #34d399; stroke-width: 1.5; rx: 10; }
+      .backend-box { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.5; rx: 10; }
+      .db-box { fill: #f5f3ff; stroke: #a78bfa; stroke-width: 1.5; rx: 10; }
+      .inner-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.2; rx: 7; }
+      .amber-box { fill: #fff1f2; stroke: #fb7185; stroke-width: 1.4; rx: 8; }
+      .box-title { font-size: 15px; font-weight: 700; fill: #111827; text-anchor: middle; }
+      .group-title { font-size: 17px; font-weight: 700; fill: #111827; text-anchor: middle; }
+      .box-sub { font-size: 12px; fill: #4b5563; text-anchor: middle; }
+      .label { font-size: 13px; font-weight: 600; fill: #1e293b; text-anchor: middle; }
+      .line { stroke: #1e293b; stroke-width: 1.8; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1100" height="1240" fill="#ffffff"/>
+  <text x="550" y="44" class="title">Architecture logique de Bright Ideas</text>
+
+  <!-- Clients -->
+  <rect x="60" y="72" width="460" height="62" class="group-box"/>
+  <text x="290" y="99" class="box-title">Client web</text>
+  <text x="290" y="119" class="box-sub">Navigateur (bright-ideas-app.vercel.app)</text>
+
+  <rect x="580" y="72" width="460" height="62" class="mobile-box"/>
+  <text x="810" y="99" class="box-title">Client mobile</text>
+  <text x="810" y="119" class="box-sub">Smartphone Android (Flutter)</text>
+
+  <line x1="290" y1="134" x2="290" y2="168" class="line" marker-end="url(#arrow)"/>
+  <line x1="810" y1="134" x2="810" y2="168" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Front-end React -->
+  <rect x="60" y="172" width="460" height="350" class="group-box"/>
+  <text x="290" y="200" class="group-title">Front-end React</text>
+  <text x="290" y="218" class="box-sub">Hébergé sur Vercel (build Webpack)</text>
+
+  <rect x="85" y="232" width="410" height="60" class="inner-box"/>
+  <text x="290" y="258" class="box-title">UI Components</text>
+  <text x="290" y="276" class="box-sub">Profil, Workbench, Badges, ReportDialog, CardPaymentModal, Staff</text>
+
+  <rect x="85" y="302" width="410" height="60" class="inner-box"/>
+  <text x="290" y="328" class="box-title">Pages</text>
+  <text x="290" y="346" class="box-sub">Fil, Profil, Réputation, Crédits, Messagerie, Team Space, Staff</text>
+
+  <rect x="85" y="372" width="410" height="60" class="inner-box"/>
+  <text x="290" y="398" class="box-title">Logique Front-End</text>
+  <text x="290" y="416" class="box-sub">Routage hash, AppContext, i18next FR/EN, sons Web Audio</text>
+
+  <rect x="85" y="442" width="410" height="60" class="inner-box"/>
+  <text x="290" y="468" class="box-title">Communication avec le Back-end</text>
+  <text x="290" y="486" class="box-sub">api.js (API REST + JWT + SSE via API_URL)</text>
+
+  <!-- Front-end Flutter -->
+  <rect x="580" y="172" width="460" height="350" class="mobile-box"/>
+  <text x="810" y="200" class="group-title">Front-end Flutter</text>
+  <text x="810" y="218" class="box-sub">Application mobile Android</text>
+
+  <rect x="605" y="232" width="410" height="60" class="inner-box"/>
+  <text x="810" y="258" class="box-title">UI Widgets</text>
+  <text x="810" y="276" class="box-sub">Workbench, ReportSheet, CardPaymentDialog, sons et haptique</text>
+
+  <rect x="605" y="302" width="410" height="60" class="inner-box"/>
+  <text x="810" y="328" class="box-title">Screens</text>
+  <text x="810" y="346" class="box-sub">Feed, ProfileTab, Reputation, Credits, Chat, TeamSpace, Admin</text>
+
+  <rect x="605" y="372" width="410" height="60" class="inner-box"/>
+  <text x="810" y="398" class="box-title">Logique Mobile</text>
+  <text x="810" y="416" class="box-sub">Navigation, SessionController (Provider), dictionnaire FR/EN</text>
+
+  <rect x="605" y="442" width="410" height="60" class="inner-box"/>
+  <text x="810" y="468" class="box-title">Communication avec le Back-end</text>
+  <text x="810" y="486" class="box-sub">bright_ideas_api.dart (API REST + JWT + SSE)</text>
+
+  <!-- Arrows to Backend -->
+  <line x1="290" y1="522" x2="290" y2="576" class="line" marker-end="url(#arrow)"/>
+  <line x1="810" y1="522" x2="810" y2="576" class="line" marker-end="url(#arrow)"/>
+  <text x="550" y="555" class="label">HTTPS · REST + JWT + SSE</text>
+
+  <!-- Back-end Spring Boot -->
+  <rect x="140" y="582" width="820" height="500" class="backend-box"/>
+  <text x="550" y="610" class="group-title">Back-end Spring Boot 3.4.2</text>
+  <text x="550" y="628" class="box-sub">Java 17 · Conteneur Docker sur Render (bright-ideas-app.onrender.com)</text>
+
+  <rect x="175" y="642" width="750" height="60" class="inner-box"/>
+  <text x="550" y="668" class="box-title">Sécurité</text>
+  <text x="550" y="686" class="box-sub">Spring Security, JWT HS256 + credentialsVersion, BCrypt, CORS Vercel, rôles USER / ADMIN</text>
+
+  <rect x="175" y="712" width="750" height="60" class="inner-box"/>
+  <text x="550" y="738" class="box-title">Controllers</text>
+  <text x="550" y="756" class="box-sub">@RestController : Auth, Feed, Post, User, Project, ReportSubmission, Admin, Uploads</text>
+
+  <rect x="175" y="782" width="750" height="60" class="inner-box"/>
+  <text x="550" y="808" class="box-title">DTOs (Java Records)</text>
+  <text x="550" y="826" class="box-sub">Contrats JSON immuables et validation @Valid</text>
+
+  <rect x="175" y="852" width="750" height="60" class="inner-box"/>
+  <text x="550" y="878" class="box-title">Services</text>
+  <text x="550" y="896" class="box-sub">ProfileService, BadgeService, ReportSubmissionService, AdminService, MediaStorageService</text>
+
+  <rect x="175" y="922" width="750" height="60" class="inner-box"/>
+  <text x="550" y="948" class="box-title">Repositories</text>
+  <text x="550" y="966" class="box-sub">Spring Data MongoDB + GridFsTemplate</text>
+
+  <rect x="175" y="992" width="750" height="60" class="inner-box"/>
+  <text x="550" y="1018" class="box-title">Entités (@Document)</text>
+  <text x="550" y="1036" class="box-sub">User, Post, Comment, Project, Report, BadgeRequest, CreditTransaction</text>
+
+  <!-- Bottom 3 boxes -->
+  <line x1="300" y1="1082" x2="220" y2="1132" class="line" marker-end="url(#arrow)"/>
+  <line x1="550" y1="1082" x2="550" y2="1132" class="line" marker-end="url(#arrow)"/>
+  <line x1="800" y1="1082" x2="880" y2="1132" class="line" marker-end="url(#arrow)"/>
+
+  <rect x="60" y="1136" width="300" height="72" class="db-box"/>
+  <text x="210" y="1167" class="box-title">Base de données</text>
+  <text x="210" y="1187" class="box-sub">MongoDB Atlas 8.0 (bright_ideas)</text>
+
+  <rect x="400" y="1136" width="300" height="72" class="db-box"/>
+  <text x="550" y="1167" class="box-title">Stockage de fichiers</text>
+  <text x="550" y="1187" class="box-sub">MongoDB GridFS (/uploads/**)</text>
+
+  <rect x="740" y="1136" width="300" height="72" class="amber-box"/>
+  <text x="890" y="1167" class="box-title">Paiement simulé</text>
+  <text x="890" y="1187" class="box-sub">Validation carte + CreditTransaction</text>
+</svg>

@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Présentation finale | Bright Ideas (Sprints 1 &amp; 2, Architecture &amp; Cloud) | ISGB</title>
+  <style>
+    @page {
+      size: 297mm 210mm;
+      margin: 10mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .slide-deck {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .slide {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 22px 32px;
+      min-height: 590px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #0f2942;
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+      gap: 16px;
+    }
+
+    .slide-title {
+      font-size: 15.5pt;
+      font-weight: 700;
+      color: #0f2942;
+      margin: 0;
+    }
+
+    .slide-title span {
+      color: #2563eb;
+      margin-right: 7px;
+    }
+
+    .slide-category {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .slide-body {
+      flex-grow: 1;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 7px;
+      margin-top: 10px;
+      font-size: 8.3pt;
+      color: #64748b;
+    }
+
+    .title-slide {
+      text-align: center;
+      justify-content: space-around;
+      padding: 34px;
+      border: 2px solid #0f2942;
+    }
+
+    .title-header-inst {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #0f2942;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .title-header-sub {
+      font-size: 9.5pt;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .main-presentation-title {
+      font-size: 23pt;
+      font-weight: 800;
+      color: #0f2942;
+      line-height: 1.25;
+      margin: 12px 0 8px;
+    }
+
+    .main-presentation-sub {
+      font-size: 10.8pt;
+      color: #334155;
+      max-width: 860px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .title-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 840px;
+      margin: 16px auto 0;
+      text-align: left;
+      border: 1px solid #cbd5e1;
+      padding: 14px 20px;
+      background: #f8fafc;
+    }
+
+    .meta-item h5 {
+      margin: 0 0 4px;
+      font-size: 8.2pt;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-item p {
+      margin: 0;
+      font-size: 10.8pt;
+      font-weight: 700;
+      color: #0f2942;
+    }
+
+    .meta-item span {
+      font-size: 8.6pt;
+      color: #475569;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+    }
+
+    .box {
+      border: 1px solid #cbd5e1;
+      padding: 11px 13px;
+      background: #f8fafc;
+      border-radius: 3px;
+    }
+
+    .box h4 {
+      margin: 0 0 6px;
+      font-size: 9.8pt;
+      color: #0f2942;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+    }
+
+    .box p {
+      font-size: 8.6pt;
+      color: #334155;
+      line-height: 1.42;
+      margin: 0 0 6px;
+    }
+
+    .box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .box ul {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 8.4pt;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    .box li + li {
+      margin-top: 3px;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 4px;
+      padding: 9px 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 7.45pt;
+      line-height: 1.36;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border: 1px solid #cbd5e1;
+    }
+
+    .syntax-keyword { color: #f472b6; font-weight: 700; }
+    .syntax-string { color: #86efac; }
+    .syntax-number { color: #fdba74; }
+    .syntax-comment { color: #94a3b8; font-style: italic; }
+    .syntax-type { color: #7dd3fc; font-weight: 600; }
+    .syntax-function { color: #fcd34d; }
+    .syntax-annotation { color: #c4b5fd; }
+
+    .flow {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: 7px;
+      margin: 8px 0 12px;
+    }
+
+    .flow-step {
+      flex: 1;
+      text-align: center;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 4px;
+      padding: 9px 7px;
+      color: #0f2942;
+      font-size: 8.5pt;
+      font-weight: 600;
+    }
+
+    .flow-step small {
+      display: block;
+      margin-top: 3px;
+      font-weight: 400;
+      color: #475569;
+      font-size: 7.6pt;
+    }
+
+    .flow-arrow {
+      align-self: center;
+      color: #2563eb;
+      font-size: 14pt;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.1pt;
+      color: #334155;
+      margin-top: 4px;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #0f2942;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 8.2pt;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .note {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 7px 11px;
+      font-size: 8.4pt;
+      color: #1e3a8a;
+      margin-top: 9px;
+      line-height: 1.4;
+    }
+
+    .warning {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 7px 11px;
+      font-size: 8.4pt;
+      color: #92400e;
+      margin-top: 9px;
+      line-height: 1.4;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 7.8pt;
+      font-weight: 600;
+      margin: 2px 4px 2px 0;
+    }
+
+    .sprint-tag {
+      display: inline-block;
+      background: #0f2942;
+      color: #ffffff;
+      border-radius: 3px;
+      padding: 2px 7px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 7.7pt;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .slide-deck {
+        gap: 0;
+        max-width: none;
+      }
+      .slide {
+        border: none;
+        box-shadow: none;
+        min-height: 185mm;
+        padding: 9mm 11mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-deck">
+
+    <!-- SLIDE 1: PAGE DE TITRE -->
+    <section class="slide title-slide">
+      <div>
+        <div class="title-header-inst">Institut Supérieur de Gestion de Bizerte (ISGB)</div>
+        <div class="title-header-sub">Présentation finale · Méthodologie Agile par Sprints (Sprint 1 &amp; Sprint 2) · 2025–2026</div>
+      </div>
+
+      <div>
+        <div style="margin-bottom: 10px;">
+          <span class="badge">Sprint 1 : Profil &amp; Workbench (Web · Mobile · Back)</span>
+          <span class="badge">Sprint 2 : Badges, Signalements &amp; Admin (Web · Mobile · Back)</span>
+          <span class="badge">Cloud : Vercel + Render + MongoDB Atlas + GridFS</span>
+        </div>
+        <h1 class="main-presentation-title">Bright Ideas — Plateforme Collaborative Web &amp; Mobile</h1>
+        <p class="main-presentation-sub">
+          Présentation technique complète de mes contributions sur les <strong>Sprints 1 et 2</strong> (code source commenté
+          et expliqué sur les trois couches : Back-end Spring Boot, Web React et Mobile Flutter), suivie de
+          l'architecture globale, du système d'API REST, de la justification de la stack, des besoins non fonctionnels
+          et du déploiement Cloud sur <strong>Vercel</strong>, <strong>Render</strong> et <strong>MongoDB Atlas</strong>.
+        </p>
+      </div>
+
+      <div class="title-meta-grid">
+        <div class="meta-item">
+          <h5>Réalisé par</h5>
+          <p>Hatem Mannai</p>
+          <span>Modules : Profil/Workbench, Badges/Réputation, Signalements Post/Profil &amp; Modération Admin</span>
+        </div>
+        <div class="meta-item">
+          <h5>Livrable Final &amp; Hébergement</h5>
+          <p>Dossier <code>Bright-Ideas-Final</code></p>
+          <span>Web : https://bright-ideas-app.vercel.app · API : https://bright-ideas-app.onrender.com</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: SECTION 1 - SPRINT 1 BACKEND (PROFIL & WORKBENCH) -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>01</span><span class="sprint-tag">SPRINT 1</span>Code &amp; Explication : Profil &amp; Workbench (Back-end)</h2>
+        <div class="slide-category">Section 1 · Code commenté</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div>
+            <div class="code-box"><span class="syntax-comment">// backend/.../controller/UserController.java</span>
+<span class="syntax-annotation">@RestController</span> <span class="syntax-annotation">@RequestMapping</span>(<span class="syntax-string">"/api/users"</span>)
+<span class="syntax-keyword">public class</span> <span class="syntax-type">UserController</span> {
+  <span class="syntax-annotation">@PutMapping</span>(<span class="syntax-string">"/me"</span>)
+  <span class="syntax-keyword">public</span> <span class="syntax-type">UserResponse</span> <span class="syntax-function">update</span>(<span class="syntax-annotation">@Valid @RequestBody</span> <span class="syntax-type">ProfileRequest</span> req,
+                             <span class="syntax-annotation">@AuthenticationPrincipal</span> <span class="syntax-type">Jwt</span> jwt) {
+    <span class="syntax-keyword">return</span> profileService.<span class="syntax-function">update</span>(<span class="syntax-function">userId</span>(jwt), req);
+  }
+
+  <span class="syntax-annotation">@GetMapping</span>(<span class="syntax-string">"/{userId}"</span>)
+  <span class="syntax-keyword">public</span> <span class="syntax-type">ProfileResponse</span> <span class="syntax-function">profile</span>(<span class="syntax-annotation">@PathVariable</span>(<span class="syntax-string">"userId"</span>) <span class="syntax-type">String</span> id,
+                                 <span class="syntax-annotation">@AuthenticationPrincipal</span> <span class="syntax-type">Jwt</span> jwt) {
+    <span class="syntax-keyword">return</span> profileService.<span class="syntax-function">profile</span>(id, <span class="syntax-function">userId</span>(jwt));
+  }
+  <span class="syntax-comment">// + /{userId}/posts, /comments, /supporting, /projects</span>
+}</div>
+            <div class="code-box" style="margin-top: 7px;"><span class="syntax-comment">// backend/.../service/ProfileService.java</span>
+<span class="syntax-keyword">public</span> <span class="syntax-type">UserResponse</span> <span class="syntax-function">update</span>(<span class="syntax-type">String</span> userId, <span class="syntax-type">ProfileRequest</span> req) {
+  <span class="syntax-type">User</span> user = userService.<span class="syntax-function">getActiveUser</span>(userId);
+  user.<span class="syntax-function">updateProfile</span>(req.<span class="syntax-function">name</span>().<span class="syntax-function">trim</span>(), <span class="syntax-function">trimmed</span>(req.<span class="syntax-function">bio</span>()),
+                     <span class="syntax-function">trimmed</span>(req.<span class="syntax-function">location</span>()), <span class="syntax-type">MediaUrls</span>.<span class="syntax-function">optionalImage</span>(req.<span class="syntax-function">avatarUrl</span>()));
+  <span class="syntax-type">User</span> saved = userRepository.<span class="syntax-function">save</span>(user);
+  badgeService.<span class="syntax-function">refresh</span>(userId); <span class="syntax-comment">// Vérifie le badge "New Thinker"</span>
+  <span class="syntax-keyword">return</span> <span class="syntax-type">UserResponse</span>.<span class="syntax-function">from</span>(userRepository.<span class="syntax-function">findById</span>(userId).<span class="syntax-function">orElse</span>(saved));
+}
+
+<span class="syntax-keyword">public</span> <span class="syntax-type">ProfileResponse</span> <span class="syntax-function">profile</span>(<span class="syntax-type">String</span> userId, <span class="syntax-type">String</span> viewerId) {
+  <span class="syntax-type">User</span> user = userService.<span class="syntax-function">getUser</span>(userId);
+  <span class="syntax-keyword">return</span> <span class="syntax-type">ProfileResponse</span>.<span class="syntax-function">from</span>(user, postService.<span class="syntax-function">postsOnProfile</span>(userId, viewerId).<span class="syntax-function">size</span>(),
+    commentService.<span class="syntax-function">byUser</span>(userId, viewerId).<span class="syntax-function">size</span>(), <span class="syntax-function">supportedIds</span>(userId, viewerId).<span class="syntax-function">size</span>(), <span class="syntax-function">likesReceived</span>(userId));
+}</div>
+          </div>
+          <div class="box">
+            <h4>Explication détaillée du Back-end (Sprint 1)</h4>
+            <ul>
+              <li><strong>Sécurité par jeton JWT :</strong> <code>UserController</code> ne lit jamais l'identifiant du propriétaire dans le corps JSON ; il l'extrait de <code>userId(jwt)</code> fourni par Spring Security.</li>
+              <li><strong>Compteurs calculés à la volée :</strong> contrairement à des compteurs statiques qui peuvent se désynchroniser, <code>ProfileService.profile()</code> interroge les dépôts MongoDB réels (idées visibles selon le <code>viewerId</code>, commentaires, idées soutenues par <code>FIRE</code>, et <code>likesReceived</code> hors auto-réactions).</li>
+              <li><strong>Validation des médias :</strong> <code>MediaUrls.optionalImage()</code> sécurise l'URL d'avatar avant sauvegarde.</li>
+              <li><strong>Couplage Badges :</strong> après chaque édition de profil, <code>badgeService.refresh(userId)</code> vérifie si photo + bio sont renseignées pour attribuer automatiquement le badge <em>New Thinker</em>.</li>
+              <li><strong>Workbench (<code>ProjectController.java</code>) :</strong> gère le portfolio « On the workbench » via <code>POST /api/projects</code> (création <code>201 Created</code>) et <code>DELETE /api/projects/{projectId}</code> (vérification du propriétaire).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Sprint 1 : Profil Back-end</span>
+        <span>Slide 2 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: SECTION 1 - SPRINT 1 FRONTEND WEB & MOBILE (PROFIL & WORKBENCH) -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>02</span><span class="sprint-tag">SPRINT 1</span>Code &amp; Explication : Profil &amp; Workbench (Web &amp; Mobile)</h2>
+        <div class="slide-category">Section 1 · Code commenté</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div>
+            <div class="code-box"><span class="syntax-comment">// frontend-web/src/pages/ProfilePage.jsx &amp; Workbench.jsx</span>
+<span class="syntax-keyword">function</span> <span class="syntax-function">Profile</span>({ userId, onChanged }) {
+  <span class="syntax-keyword">const</span> { currentUser } = <span class="syntax-function">useApp</span>();
+  <span class="syntax-keyword">const</span> isOwner = currentUser?.userId === userId;
+  <span class="syntax-keyword">const</span> { data: profile, error, isLoading } = <span class="syntax-function">useAsync</span>(() =&gt; api.<span class="syntax-function">getProfile</span>(userId));
+  <span class="syntax-keyword">const</span> [isEditing, setIsEditing] = <span class="syntax-function">useState</span>(<span class="syntax-keyword">false</span>);
+  <span class="syntax-keyword">return</span> (
+    &lt;&gt;
+      &lt;<span class="syntax-type">ProfileCard</span> profile={profile} onEdit={isOwner ? () =&gt; <span class="syntax-function">setIsEditing</span>(<span class="syntax-keyword">true</span>) : <span class="syntax-keyword">null</span>} /&gt;
+      &lt;<span class="syntax-type">Workbench</span> userId={userId} isOwner={isOwner} /&gt;
+      &lt;<span class="syntax-type">ActivityFeed</span> profile={profile} /&gt;
+      {isEditing &amp;&amp; &lt;<span class="syntax-type">EditProfileModal</span> onSaved={() =&gt; { <span class="syntax-function">setIsEditing</span>(<span class="syntax-keyword">false</span>); <span class="syntax-function">onChanged</span>(); }} /&gt;}
+    &lt;/&gt;
+  );
+}</div>
+            <div class="code-box" style="margin-top: 7px;"><span class="syntax-comment">// frontend-mobile/lib/screens/profile_tab.dart (Flutter)</span>
+<span class="syntax-keyword">final</span> session = context.<span class="syntax-function">watch</span>&lt;<span class="syntax-type">SessionController</span>&gt;();
+<span class="syntax-keyword">final</span> user = session.user;
+<span class="syntax-comment">// Si user != null : affiche MuralHeader, Avatar, bio, ProfileStats,</span>
+<span class="syntax-comment">// WorkbenchSection, MyIdeasSection + accès Sparks, Boutique, Badges, Paramètres.</span>
+<span class="syntax-comment">// Pour les autres membres : member_profile_screen.dart (+ signalement profil).</span></div>
+          </div>
+          <div class="box">
+            <h4>Explication détaillée Web &amp; Mobile (Sprint 1)</h4>
+            <ul>
+              <li><strong>Contrôle de propriété (<code>isOwner</code>) :</strong> sur le Web (<code>ProfilePage.jsx</code>), le bouton d'édition (<code>EditProfileModal</code>) et le bouton de suppression d'un projet (<code>Workbench.jsx</code>) ne sont affichés que si <code>currentUser?.userId === userId</code>.</li>
+              <li><strong>Rechargement réactif :</strong> l'état <code>version</code> force le remontage propre du composant <code>Profile</code> après sauvegarde ; dans <code>Workbench.jsx</code>, <code>mediaSrc(project.imageUrl)</code> résout automatiquement les images stockées sur l'API.</li>
+              <li><strong>Onglets d'activité (<code>ActivityFeed.jsx</code>) :</strong> affiche les idées publiées, les commentaires et les idées soutenues du membre visité.</li>
+              <li><strong>Version Mobile Flutter :</strong>
+                <ul>
+                  <li><code>profile_tab.dart</code> : gère l'état invité (invitant à se connecter/s'inscrire) et l'état connecté avec <code>MuralHeader</code>, statistiques, <code>EditProfileSheet</code>, <code>WorkbenchSection</code> et <code>MyIdeasSection</code>.</li>
+                  <li><code>member_profile_screen.dart</code> : permet de consulter le profil public d'un autre membre, ses projets et de le signaler.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Sprint 1 : Profil Web &amp; Mobile</span>
+        <span>Slide 3 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: SECTION 1 - SPRINT 2 BADGES BACKEND -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>03</span><span class="sprint-tag">SPRINT 2</span>Code &amp; Explication : Badges &amp; Réputation (Back-end)</h2>
+        <div class="slide-category">Section 1 · Code commenté</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div>
+            <div class="code-box"><span class="syntax-comment">// backend/.../service/BadgeService.java (13 badges, 9 métriques)</span>
+<span class="syntax-keyword">private enum</span> <span class="syntax-type">Metric</span> { PUBLIC_IDEAS, FIRES_RECEIVED, COMMENTS,
+  WELCOME_COMMENTS, FIRE_REACTIONS, SUPPORTED_IDEAS, PROFILE_COMPLETE, GIFTS_SENT, GIFTS_RECEIVED }
+<span class="syntax-keyword">private static final int</span> MAX_DISPLAYED = <span class="syntax-number">3</span>;
+
+<span class="syntax-keyword">private static final</span> <span class="syntax-type">List</span>&lt;<span class="syntax-type">Definition</span>&gt; BADGES = <span class="syntax-type">List</span>.<span class="syntax-function">of</span>(
+  <span class="syntax-keyword">new</span> <span class="syntax-type">Definition</span>(<span class="syntax-string">"first-spark"</span>, <span class="syntax-string">"First Spark"</span>, ..., <span class="syntax-type">Category</span>.IDEAS_SHARED, <span class="syntax-type">Metric</span>.PUBLIC_IDEAS, <span class="syntax-number">1</span>),
+  <span class="syntax-keyword">new</span> <span class="syntax-type">Definition</span>(<span class="syntax-string">"rising-poster"</span>, <span class="syntax-string">"Rising Poster"</span>, ..., <span class="syntax-type">Category</span>.IDEAS_SHARED, <span class="syntax-type">Metric</span>.PUBLIC_IDEAS, <span class="syntax-number">5</span>),
+  <span class="syntax-keyword">new</span> <span class="syntax-type">Definition</span>(<span class="syntax-string">"community-builder"</span>, <span class="syntax-string">"Community Builder"</span>, ..., <span class="syntax-type">Metric</span>.FIRES_RECEIVED, <span class="syntax-number">10</span>),
+  <span class="syntax-keyword">new</span> <span class="syntax-type">Definition</span>(<span class="syntax-string">"thoughtful-voice"</span>, <span class="syntax-string">"Thoughtful Voice"</span>, ..., <span class="syntax-type">Category</span>.SUPPORT_GIVEN, <span class="syntax-type">Metric</span>.COMMENTS, <span class="syntax-number">25</span>),
+  <span class="syntax-keyword">new</span> <span class="syntax-type">Definition</span>(<span class="syntax-string">"new-thinker"</span>, <span class="syntax-string">"New Thinker"</span>, ..., <span class="syntax-type">Category</span>.GETTING_STARTED, <span class="syntax-type">Metric</span>.PROFILE_COMPLETE, <span class="syntax-number">1</span>),
+  <span class="syntax-keyword">new</span> <span class="syntax-type">Definition</span>(<span class="syntax-string">"crowd-favorite"</span>, <span class="syntax-string">"Crowd Favorite"</span>, ..., <span class="syntax-type">Category</span>.GIFTS, <span class="syntax-type">Metric</span>.GIFTS_RECEIVED, <span class="syntax-number">10</span>)
+);</div>
+            <div class="code-box" style="margin-top: 7px;"><span class="syntax-comment">// AdminService.java : Validation manuelle des demandes de badges</span>
+<span class="syntax-keyword">public</span> <span class="syntax-type">BadgeRequestResponse</span> <span class="syntax-function">decideBadge</span>(<span class="syntax-type">String</span> requestId, <span class="syntax-type">BadgeRequestStatus</span> status, <span class="syntax-type">String</span> adminId) {
+  <span class="syntax-keyword">if</span> (status == <span class="syntax-type">BadgeRequestStatus</span>.APPROVED) member.<span class="syntax-function">addBadge</span>(request.<span class="syntax-function">getBadge</span>());
+  <span class="syntax-keyword">else if</span> (wasApproved &amp;&amp; !grantedByAnother) member.<span class="syntax-function">removeBadge</span>(request.<span class="syntax-function">getBadge</span>());
+  users.<span class="syntax-function">save</span>(member);
+}</div>
+          </div>
+          <div class="box">
+            <h4>Explication détaillée du système de Badges (Back-end)</h4>
+            <ul>
+              <li><strong>Moteur d'évaluation (<code>BadgeService.java</code>) :</strong> calcule dynamiquement 9 métriques à partir des collections <code>posts</code>, <code>comments</code>, <code>reactions</code>, <code>users</code> et <code>credit_transactions</code> pour 13 badges regroupés en 4 catégories (<code>IDEAS_SHARED</code>, <code>SUPPORT_GIVEN</code>, <code>GETTING_STARTED</code>, <code>GIFTS</code>).</li>
+              <li><strong>Attribution &amp; Persistance :</strong> <code>refresh(userId)</code> ajoute uniquement les nouveaux badges débloqués (via <code>MongoTemplate</code>) et déclenche une notification temps réel si <code>NotificationService</code> est présent.</li>
+              <li><strong>Épinglage limité (<code>setDisplayed</code>) :</strong> vérifie que chaque badge demandé est bien débloqué et limite à <code>MAX_DISPLAYED = 3</code> badges affichés sur le profil public (<code>PUT /api/users/me/badges/display</code>).</li>
+              <li><strong>File d'approbation Staff (<code>AdminService.decideBadge</code>) :</strong> permet aux administrateurs d'approuver ou de retirer un badge demandé, avec traçabilité dans <code>AdminActionLog</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Sprint 2 : Badges Back-end</span>
+        <span>Slide 4 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: SECTION 1 - SPRINT 2 BADGES WEB, MOBILE & ADMIN -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>04</span><span class="sprint-tag">SPRINT 2</span>Code &amp; Explication : Badges (Web, Mobile &amp; File Admin)</h2>
+        <div class="slide-category">Section 1 · Code commenté</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div>
+            <div class="code-box"><span class="syntax-comment">// frontend-web/src/pages/ReputationPage.jsx</span>
+<span class="syntax-keyword">function</span> <span class="syntax-function">BadgeCard</span>({ badge, onToggleShown }) {
+  <span class="syntax-keyword">const</span> isEarned = badge.earned;
+  <span class="syntax-keyword">const</span> progressPercent = Math.<span class="syntax-function">min</span>((badge.progress / badge.target) * <span class="syntax-number">100</span>, <span class="syntax-number">100</span>);
+  <span class="syntax-keyword">return</span> (
+    &lt;<span class="syntax-type">article</span> className={`reputation-card ${isEarned ? <span class="syntax-string">'is-earned'</span> : <span class="syntax-string">'is-growing'</span>}`}&gt;
+      &lt;<span class="syntax-type">div</span> role=<span class="syntax-string">"progressbar"</span> aria-valuenow={badge.progress} aria-valuemax={badge.target}&gt;
+        &lt;<span class="syntax-type">span</span> style={{ width: `${progressPercent}%` }} /&gt;
+      &lt;/<span class="syntax-type">div</span>&gt;
+      {isEarned &amp;&amp; &lt;<span class="syntax-type">button</span> onClick={() =&gt; <span class="syntax-function">onToggleShown</span>(badge)}&gt;{badge.displayed ? <span class="syntax-string">'Shown'</span> : <span class="syntax-string">'Show'</span>}&lt;/<span class="syntax-type">button</span>&gt;}
+    &lt;/<span class="syntax-type">article</span>&gt;
+  );
+}</div>
+            <div class="code-box" style="margin-top: 7px;"><span class="syntax-comment">// frontend-mobile/lib/screens/reputation_screen.dart</span>
+<span class="syntax-keyword">Future</span>&lt;<span class="syntax-keyword">void</span>&gt; <span class="syntax-function">_toggle</span>(<span class="syntax-type">Map</span>&lt;<span class="syntax-type">String</span>, <span class="syntax-keyword">dynamic</span>&gt; badge) <span class="syntax-keyword">async</span> {
+  <span class="syntax-keyword">final</span> shown = [<span class="syntax-keyword">for</span> (<span class="syntax-keyword">final</span> b <span class="syntax-keyword">in</span> _badges!) <span class="syntax-keyword">if</span> (b[<span class="syntax-string">'displayed'</span>] == <span class="syntax-keyword">true</span>) <span class="syntax-string">'${b['name']}'</span>];
+  <span class="syntax-keyword">if</span> (!shown.<span class="syntax-function">contains</span>(name) &amp;&amp; shown.length &gt;= _maxShown) <span class="syntax-keyword">return</span>;
+  <span class="syntax-keyword">final</span> list = <span class="syntax-keyword">await</span> api.<span class="syntax-function">setDisplayedBadges</span>(shown);
+  <span class="syntax-keyword">if</span> (mounted) <span class="syntax-function">setState</span>(() =&gt; _badges = list);
+  session.<span class="syntax-function">reload</span>();
+}</div>
+          </div>
+          <div class="box">
+            <h4>Explication détaillée Web, Mobile &amp; Admin (Badges)</h4>
+            <ul>
+              <li><strong>Web (<code>ReputationPage.jsx</code>) :</strong>
+                <ul>
+                  <li>Regroupe les badges en 4 sections (<em>For the ideas you share</em>, <em>For the support you give</em>, <em>For getting started</em>, <em>For the gifts you give and receive</em>).</li>
+                  <li>Affiche une barre de progression accessible (<code>role="progressbar"</code>) et permet d'épingler jusqu'à 3 badges sur le profil (<code>MAX_SHOWN = 3</code>).</li>
+                  <li>Acquitte automatiquement les notifications de badges lus via <code>api.markBadgeNotificationsRead()</code>.</li>
+                </ul>
+              </li>
+              <li><strong>Mobile (<code>reputation_screen.dart</code>) :</strong> même logique métier avec contrôle du maximum de 3 badges, retour SnackBar en cas de dépassement, et synchronisation immédiate de <code>SessionController</code>.</li>
+              <li><strong>File Staff (<code>BadgeQueue.jsx</code>) :</strong> interface d'administration filtrable par onglets (<code>PENDING</code>, <code>APPROVED</code>, <code>REJECTED</code>) et recherche par nom/pseudo/badge.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Sprint 2 : Badges Web, Mobile &amp; Admin</span>
+        <span>Slide 5 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: SECTION 1 - SPRINT 2 SIGNALEMENTS UTILISATEUR BACKEND -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>05</span><span class="sprint-tag">SPRINT 2</span>Code &amp; Explication : Signalements Utilisateur (Back-end)</h2>
+        <div class="slide-category">Section 1 · Code commenté</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div>
+            <div class="code-box"><span class="syntax-comment">// backend/.../controller/ReportSubmissionController.java</span>
+<span class="syntax-annotation">@RestController</span> <span class="syntax-annotation">@RequestMapping</span>(<span class="syntax-string">"/api"</span>)
+<span class="syntax-keyword">public class</span> <span class="syntax-type">ReportSubmissionController</span> {
+  <span class="syntax-annotation">@PostMapping</span>(<span class="syntax-string">"/posts/{postId}/reports"</span>) <span class="syntax-annotation">@ResponseStatus</span>(<span class="syntax-type">HttpStatus</span>.CREATED)
+  <span class="syntax-keyword">public void</span> <span class="syntax-function">reportPost</span>(<span class="syntax-annotation">@PathVariable</span> <span class="syntax-type">String</span> postId,
+      <span class="syntax-annotation">@Valid @RequestBody</span> <span class="syntax-type">ReportSubmissionRequest</span> req, <span class="syntax-annotation">@AuthenticationPrincipal</span> <span class="syntax-type">Jwt</span> jwt) {
+    reportSubmissionService.<span class="syntax-function">reportPost</span>(postId, req, <span class="syntax-function">userId</span>(jwt));
+  }
+  <span class="syntax-annotation">@PostMapping</span>(<span class="syntax-string">"/users/{profileId}/reports"</span>) <span class="syntax-annotation">@ResponseStatus</span>(<span class="syntax-type">HttpStatus</span>.CREATED)
+  <span class="syntax-keyword">public void</span> <span class="syntax-function">reportProfile</span>(<span class="syntax-annotation">@PathVariable</span> <span class="syntax-type">String</span> profileId,
+      <span class="syntax-annotation">@Valid @RequestBody</span> <span class="syntax-type">ReportSubmissionRequest</span> req, <span class="syntax-annotation">@AuthenticationPrincipal</span> <span class="syntax-type">Jwt</span> jwt) {
+    reportSubmissionService.<span class="syntax-function">reportProfile</span>(profileId, req, <span class="syntax-function">userId</span>(jwt));
+  }
+}</div>
+            <div class="code-box" style="margin-top: 7px;"><span class="syntax-comment">// backend/.../service/ReportSubmissionService.java</span>
+<span class="syntax-keyword">if</span> (post.<span class="syntax-function">getUserId</span>().<span class="syntax-function">equals</span>(reporterId))
+  <span class="syntax-keyword">throw new</span> <span class="syntax-type">ResponseStatusException</span>(<span class="syntax-type">HttpStatus</span>.BAD_REQUEST, <span class="syntax-string">"You cannot report your own idea."</span>);
+<span class="syntax-keyword">if</span> (reportRepository.<span class="syntax-function">existsByReporterIdAndTargetTypeAndTargetId</span>(reporterId, targetType, targetId))
+  <span class="syntax-keyword">throw new</span> <span class="syntax-type">ConflictException</span>(<span class="syntax-string">"report"</span>, <span class="syntax-string">"You have already reported this item."</span>);
+reportRepository.<span class="syntax-function">save</span>(<span class="syntax-keyword">new</span> <span class="syntax-type">Report</span>(targetType, targetId, req.<span class="syntax-function">reason</span>().<span class="syntax-function">name</span>(), details, reporterId, now));</div>
+          </div>
+          <div class="box">
+            <h4>Explication détaillée des Signalements Utilisateur (Back-end)</h4>
+            <ul>
+              <li><strong>Double cible (<code>ReportTarget</code>) :</strong> le même service gère le signalement d'une idée (<code>POST</code>) et le signalement d'un membre (<code>PROFILE</code>).</li>
+              <li><strong>Contrôles d'intégrité :</strong>
+                <ul>
+                  <li>Vérifie que le signaleur est un compte actif (<code>userService.getActiveUser</code>).</li>
+                  <li>Empêche l'auto-signalement (un utilisateur ne peut signaler ni son propre post, ni son propre profil).</li>
+                  <li>Vérifie que l'idée est visible pour ce membre (<code>postService.visiblePost</code>) et que le profil cible est actif.</li>
+                </ul>
+              </li>
+              <li><strong>Anti-doublon (<code>409 Conflict</code>) :</strong> un membre ne peut signaler une même cible qu'une seule fois grâce à <code>existsByReporterIdAndTargetTypeAndTargetId</code>.</li>
+              <li><strong>Validation DTO :</strong> <code>ReportSubmissionRequest</code> impose un motif valide (<code>ReportReason</code>) et nettoie les détails (<code>trim()</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Sprint 2 : Signalements Utilisateur (Back-end)</span>
+        <span>Slide 6 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: SECTION 1 - SPRINT 2 SIGNALEMENTS UTILISATEUR WEB & MOBILE -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>06</span><span class="sprint-tag">SPRINT 2</span>Code &amp; Explication : Signalements Utilisateur (Web &amp; Mobile)</h2>
+        <div class="slide-category">Section 1 · Code commenté</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div>
+            <div class="code-box"><span class="syntax-comment">// frontend-web/src/components/post/ReportDialog.jsx</span>
+<span class="syntax-keyword">const</span> REASONS = [
+  [<span class="syntax-string">'SPAM'</span>, <span class="syntax-string">'Spam or misleading promotion'</span>],
+  [<span class="syntax-string">'HARASSMENT'</span>, <span class="syntax-string">'Harassment or hate'</span>],
+  [<span class="syntax-string">'INAPPROPRIATE'</span>, <span class="syntax-string">'Inappropriate content'</span>],
+  [<span class="syntax-string">'MISLEADING'</span>, <span class="syntax-string">'False or misleading information'</span>],
+  [<span class="syntax-string">'OTHER'</span>, <span class="syntax-string">'Something else'</span>],
+];
+<span class="syntax-keyword">const</span> sendReport = <span class="syntax-function">submit</span>(
+  { details: details.length &lt;= <span class="syntax-number">1000</span> ? <span class="syntax-string">''</span> : <span class="syntax-function">t</span>(<span class="syntax-string">'Keep details under 1000 characters.'</span>) },
+  <span class="syntax-keyword">async</span> () =&gt; {
+    <span class="syntax-keyword">const</span> report = { reason, details: details.<span class="syntax-function">trim</span>() || <span class="syntax-keyword">null</span> };
+    <span class="syntax-keyword">if</span> (targetType === <span class="syntax-string">'POST'</span>) <span class="syntax-keyword">await</span> api.<span class="syntax-function">reportPost</span>(targetId, report);
+    <span class="syntax-keyword">else await</span> api.<span class="syntax-function">reportProfile</span>(targetId, report);
+    <span class="syntax-function">setIsSent</span>(<span class="syntax-keyword">true</span>);
+  },
+);</div>
+            <div class="code-box" style="margin-top: 7px;"><span class="syntax-comment">// frontend-mobile/lib/widgets/report_sheet.dart</span>
+<span class="syntax-keyword">if</span> (widget.isProfile) {
+  <span class="syntax-keyword">await</span> api.<span class="syntax-function">reportProfile</span>(widget.targetId, _reason, _details.text);
+} <span class="syntax-keyword">else</span> {
+  <span class="syntax-keyword">await</span> api.<span class="syntax-function">reportPost</span>(widget.targetId, _reason, _details.text);
+}
+navigator.<span class="syntax-function">pop</span>();
+messenger.<span class="syntax-function">showSnackBar</span>(<span class="syntax-type">SnackBar</span>(content: <span class="syntax-type">Text</span>(<span class="syntax-function">tr</span>(<span class="syntax-string">'Thanks. Your report has been sent...'</span>))));</div>
+          </div>
+          <div class="box">
+            <h4>Explication détaillée Web &amp; Mobile (Signalements)</h4>
+            <ul>
+              <li><strong>Composant Web unique (<code>ReportDialog.jsx</code>) :</strong> appelé depuis le menu d'une idée (<code>PostMenu.jsx</code>) avec <code>targetType="POST"</code> ou depuis un profil (<code>ProfileCard.jsx</code>) avec <code>targetType="PROFILE"</code>.</li>
+              <li><strong>Validation &amp; Ergonomie Web :</strong> compteur en direct <code>details.length / 1000</code>, désactivation du bouton pendant l'envoi (<code>isSending</code>), affichage des erreurs serveur (ex. doublon <code>409</code>) près des boutons d'action, et état <code>isSent</code> confirmant la prise en compte.</li>
+              <li><strong>Composant Mobile (<code>report_sheet.dart</code>) :</strong> feuille modale responsive (<code>showModalBottomSheet</code> avec <code>viewInsets.bottom</code> pour le clavier) ouverte depuis <code>post_detail_screen.dart</code> et <code>member_profile_screen.dart</code>.</li>
+              <li><strong>Gestion d'erreur unifiée :</strong> attrape <code>ApiException</code> et affiche l'erreur de champ exacte renvoyée par Spring Boot.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Sprint 2 : Signalements Utilisateur (Web &amp; Mobile)</span>
+        <span>Slide 7 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: SECTION 1 - SPRINT 2 ADMIN PANEL SIGNALEMENTS -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>07</span><span class="sprint-tag">SPRINT 2</span>Code &amp; Explication : Signalements dans le Panneau Admin</h2>
+        <div class="slide-category">Section 1 · Code commenté</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div>
+            <div class="code-box"><span class="syntax-comment">// backend/.../controller/AdminController.java &amp; AdminManagementController.java</span>
+<span class="syntax-annotation">@GetMapping</span>(<span class="syntax-string">"/reports"</span>)
+<span class="syntax-keyword">public</span> <span class="syntax-type">ReportPage</span> <span class="syntax-function">reports</span>(<span class="syntax-annotation">@RequestParam</span>(defaultValue = <span class="syntax-string">"all"</span>) <span class="syntax-type">String</span> status,
+    <span class="syntax-annotation">@RequestParam</span>(defaultValue = <span class="syntax-string">""</span>) <span class="syntax-type">String</span> search,
+    <span class="syntax-annotation">@RequestParam</span>(defaultValue = <span class="syntax-string">"0"</span>) <span class="syntax-keyword">int</span> page, <span class="syntax-annotation">@RequestParam</span>(defaultValue = <span class="syntax-string">"8"</span>) <span class="syntax-keyword">int</span> size,
+    <span class="syntax-annotation">@AuthenticationPrincipal</span> <span class="syntax-type">Jwt</span> jwt) {
+  adminService.<span class="syntax-function">requireAdmin</span>(<span class="syntax-function">userId</span>(jwt));
+  <span class="syntax-keyword">return</span> adminService.<span class="syntax-function">reports</span>(status, search, page, size);
+}
+<span class="syntax-comment">// + PUT /api/admin/reports/{reportId} (statut OPEN / IN_REVIEW / RESOLVED)</span>
+<span class="syntax-comment">// + POST /api/admin/posts/{id}/hide | /restore &amp; /users/{id}/suspend | /reactivate</span></div>
+            <div class="code-box" style="margin-top: 7px;"><span class="syntax-comment">// frontend-web/src/components/staff/ReportsTables.jsx</span>
+<span class="syntax-keyword">const</span> [reports, posts, users] = <span class="syntax-keyword">await</span> Promise.<span class="syntax-function">all</span>([
+  <span class="syntax-function">fetchAll</span>((page) =&gt; api.<span class="syntax-function">getReports</span>({ status: <span class="syntax-string">'all'</span>, search: <span class="syntax-string">''</span>, page, size: <span class="syntax-number">50</span> })),
+  <span class="syntax-function">fetchAll</span>((page) =&gt; api.<span class="syntax-function">getAdminPosts</span>({ page, size: <span class="syntax-number">50</span> })),
+  <span class="syntax-function">fetchAll</span>((page) =&gt; api.<span class="syntax-function">getAdminUsers</span>({ page, size: <span class="syntax-number">50</span> })),
+]);
+<span class="syntax-keyword">const</span> decide = (report, change) =&gt; <span class="syntax-function">act</span>(report, <span class="syntax-keyword">async</span> () =&gt; {
+  <span class="syntax-keyword">if</span> (change) <span class="syntax-keyword">await</span> <span class="syntax-function">change</span>();
+  <span class="syntax-keyword">if</span> (report.status !== <span class="syntax-string">'RESOLVED'</span>) <span class="syntax-keyword">await</span> api.<span class="syntax-function">decideReport</span>(report.reportId, <span class="syntax-string">'RESOLVED'</span>);
+});</div>
+          </div>
+          <div class="box">
+            <h4>Explication détaillée du Panneau Admin (Back, Web &amp; Mobile)</h4>
+            <ul>
+              <li><strong>Tableau de bord Web (<code>StaffDashboardPage.jsx</code> + <code>ReportsTables.jsx</code>) :</strong>
+                <ul>
+                  <li>Charge toutes les pages de signalements, posts et utilisateurs via <code>fetchAll.js</code>, trie du plus récent au plus ancien et sépare <em>Idea reports</em> et <em>Member reports</em>.</li>
+                  <li>Permet de filtrer (<em>All / Not resolved / Resolved</em>), rechercher, masquer/conserver une idée, suspendre/réactiver un membre et marquer le signalement <code>RESOLVED</code> en 1 clic.</li>
+                  <li><code>StaffIdea.jsx</code> permet au staff de prévisualiser même les idées masquées ou privées.</li>
+                </ul>
+              </li>
+              <li><strong>Audit &amp; KPIs :</strong> <code>AdminActionLog</code> trace chaque décision et <code>AdminController.overview()</code> calcule les alertes SLA (&gt; 24h), la courbe de vélocité et l'export CSV.</li>
+              <li><strong>Outils Staff Mobile (<code>admin_screen.dart</code>) :</strong> interface à 3 onglets (<em>Members</em>, <em>Ideas</em>, <em>History</em>) avec recherche et modération directe depuis Android.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Sprint 2 : Modération Admin</span>
+        <span>Slide 8 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: ARCHITECTURE GLOBALE DE L'APPLICATION -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>08</span>Architecture Globale de l'Application</h2>
+        <div class="slide-category">Section 2 · Architecture</div>
+      </div>
+      <div class="slide-body">
+        <div class="flow">
+          <div class="flow-step">
+            Front-end Web (SPA)
+            <small>React 19 · Webpack 5 · i18next<br>Vercel CDN (HTTPS)</small>
+          </div>
+          <div class="flow-arrow">⇄</div>
+          <div class="flow-step">
+            Mobile Android (APK)
+            <small>Flutter 3 · Provider · Material<br>--dart-define=API_URL</small>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            API REST Spring Boot
+            <small>21 Contrôleurs · Services · DTOs<br>Docker sur Render (port 8080)</small>
+          </div>
+          <div class="flow-arrow">⇄</div>
+          <div class="flow-step">
+            MongoDB Atlas + GridFS
+            <small>Cluster0 AWS Paris (eu-west-3)<br>Collections BSON + Médias</small>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="box">
+            <h4>Architecture Back-end en couches (<code>backend/</code>)</h4>
+            <ul>
+              <li><code>controller/</code> : 21 contrôleurs REST (<code>Auth</code>, <code>Feed</code>, <code>Post</code>, <code>User</code>, <code>Project</code>, <code>ReportSubmission</code>, <code>Admin</code>, <code>AdminManagement</code>, <code>Credits</code>, <code>Messaging</code>, <code>TeamSpace</code>, <code>Uploads</code>...).</li>
+              <li><code>dto/</code> : Java <em>records</em> immuables pour séparer les contrats HTTP des entités MongoDB.</li>
+              <li><code>service/</code> : règles métier (classement du fil, calcul des badges, anti-doublon des signalements, crédits, GridFS).</li>
+              <li><code>repository/</code> : interfaces Spring Data MongoDB.</li>
+              <li><code>config/</code> : <code>SecurityConfig</code> (JWT + CORS), <code>DevDataInitializer</code>, <code>AdminDataInitializer</code>.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>Architecture Front-end unifiée (Web &amp; Mobile)</h4>
+            <ul>
+              <li><strong>Web (<code>frontend-web/</code>) :</strong> 14 pages (<code>pages/</code>), composants par domaine (<code>profile/</code>, <code>staff/</code>, <code>post/</code>, <code>credits/</code>, <code>team/</code>), contexte <code>AppContext.jsx</code> et porte d'entrée unique <code>api.js</code>.</li>
+              <li><strong>Mobile (<code>frontend-mobile/</code>) :</strong> 20 écrans (<code>screens/</code>), état global <code>SessionController</code> (<code>Provider</code>), client HTTP <code>bright_ideas_api.dart</code> + <code>api_client.dart</code>.</li>
+              <li><strong>Synchronisation temps réel :</strong> les deux clients partagent exactement le même serveur et la même base Atlas : toute action sur Mobile est visible immédiatement sur Web.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Architecture Globale</span>
+        <span>Slide 9 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: SYSTEME COMPLET D'API REST -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>09</span>Système Complet d'API REST (<code>/api/...</code>)</h2>
+        <div class="slide-category">Section 3 · Système API</div>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Module / Contrôleur</th>
+              <th>Endpoints REST principaux</th>
+              <th>Sécurité</th>
+              <th>Fonction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Auth &amp; Compte</strong><br>(<code>AuthController</code>, <code>AccountController</code>)</td>
+              <td><code>POST /api/auth/register</code>, <code>/login</code>, <code>/forgot-password</code>, <code>/reset-password</code> · <code>GET /api/auth/me</code> · export/suppression compte</td>
+              <td>Public / Bearer JWT</td>
+              <td>Authentification JWT, réinitialisation par jeton et gestion du compte.</td>
+            </tr>
+            <tr>
+              <td><strong>Fil &amp; Publications</strong><br>(<code>FeedController</code>, <code>PostController</code>, <code>Reaction</code>, <code>SavedPost</code>)</td>
+              <td><code>GET /api/feed</code>, <code>/topics</code>, <code>/contributors</code> · <code>POST/PUT/DELETE /api/posts</code> · <code>PUT/DELETE /posts/{id}/reaction</code>, <code>/save</code></td>
+              <td>Public* / Membre</td>
+              <td>Fil classé (Hot/New/Top), brouillons/publications, réactions Fire/Ice et favoris.</td>
+            </tr>
+            <tr>
+              <td><strong>Profil &amp; Workbench</strong><br>(<code>UserController</code>, <code>ProjectController</code>)</td>
+              <td><code>GET /api/users/{id}</code>, <code>/posts</code>, <code>/comments</code>, <code>/supporting</code>, <code>/projects</code> · <code>PUT /api/users/me</code> · <code>POST/DELETE /api/projects</code></td>
+              <td>Public / Propriétaire</td>
+              <td><strong>Sprint 1 :</strong> profil, statistiques calculées et portfolio Workbench.</td>
+            </tr>
+            <tr>
+              <td><strong>Badges &amp; Signalements</strong><br>(<code>UserController</code>, <code>ReportSubmissionController</code>)</td>
+              <td><code>GET /api/users/me/badges</code> · <code>PUT /api/users/me/badges/display</code> · <code>POST /api/posts/{id}/reports</code>, <code>/users/{id}/reports</code></td>
+              <td>Membre</td>
+              <td><strong>Sprint 2 :</strong> progression des 13 badges, épinglage et signalements anti-doublon.</td>
+            </tr>
+            <tr>
+              <td><strong>Administration Staff</strong><br>(<code>AdminController</code>, <code>AdminManagementController</code>)</td>
+              <td><code>GET /api/admin/overview</code>, <code>/reports</code>, <code>/badge-requests</code>, <code>/users</code>, <code>/posts</code>, <code>/history</code> · <code>PUT /reports/{id}</code>, <code>POST /hide</code>, <code>/suspend</code></td>
+              <td><code>ADMIN</code> uniquement</td>
+              <td><strong>Sprint 2 :</strong> KPIs, vélocité, modération signalements/badges et audit.</td>
+            </tr>
+            <tr>
+              <td><strong>Sparks, Social &amp; Médias</strong><br>(<code>Credits</code>, <code>Messaging</code>, <code>TeamSpace</code>, <code>Media</code>, <code>Uploads</code>)</td>
+              <td><code>/api/credits/*</code>, <code>/gifts/*</code> · <code>/api/messages/*</code> · <code>/api/team-space/*</code> · <code>POST /api/media</code> · <code>GET /uploads/{file}</code></td>
+              <td>Membre / Public</td>
+              <td>Crédits Sparks, cadeaux, messagerie, espace d'équipe et stockage GridFS.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note">
+          <strong>Gestion centralisée des erreurs (<code>GlobalExceptionHandler.java</code>) :</strong> toute erreur retourne <code>{ "message": "...", "errors": { "champ": "..." } }</code>, permettant aux formulaires Web et Flutter d'afficher des messages précis par champ.
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Système d'API REST</span>
+        <span>Slide 10 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: MODELE DE DONNEES MONGODB & SECURITE JWT -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>10</span>Modèle de Données MongoDB &amp; Sécurité JWT</h2>
+        <div class="slide-category">Section 4 · Données &amp; Sécurité</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="box">
+            <h4>Collections MongoDB (<code>bright_ideas</code>)</h4>
+            <ul>
+              <li><code>users</code> : identité, rôle (<code>USER</code>/<code>ADMIN</code>), statut (<code>ACTIVE</code>/<code>SUSPENDED</code>), solde Sparks, liste des badges, badges épinglés, <code>credentialsVersion</code>.</li>
+              <li><code>posts</code> &amp; <code>comments</code> : idées (<code>DRAFT</code>/<code>ACTIVE</code>/<code>HIDDEN</code>, <code>PUBLIC</code>/<code>PRIVATE</code>, médias) et réponses.</li>
+              <li><code>reactions</code> &amp; <code>saved_posts</code> : votes <code>FIRE</code>/<code>ICE</code> uniques par membre et favoris.</li>
+              <li><code>projects</code> : réalisations du Workbench (<code>Sprint 1</code>).</li>
+              <li><code>reports</code>, <code>badge_requests</code> &amp; <code>admin_actions</code> : signalements, demandes de badges et journal d'audit (<code>Sprint 2</code>).</li>
+              <li><code>credit_transactions</code>, <code>conversations</code>, <code>notifications</code>, <code>team_spaces</code>.</li>
+              <li><code>fs.files</code> &amp; <code>fs.chunks</code> : stockage binaire GridFS des photos/vidéos.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="code-box"><span class="syntax-comment">// backend/.../config/SecurityConfig.java</span>
+<span class="syntax-type">OAuth2TokenValidator</span>&lt;<span class="syntax-type">Jwt</span>&gt; currentAccount = jwt -&gt; {
+  <span class="syntax-type">Object</span> version = jwt.<span class="syntax-function">getClaim</span>(<span class="syntax-string">"ver"</span>);
+  <span class="syntax-keyword">boolean</span> valid = jwt.<span class="syntax-function">getSubject</span>() != <span class="syntax-keyword">null</span> &amp;&amp; version <span class="syntax-keyword">instanceof</span> <span class="syntax-type">Number</span> number
+      &amp;&amp; userRepository.<span class="syntax-function">findById</span>(jwt.<span class="syntax-function">getSubject</span>())
+          .<span class="syntax-function">filter</span>(u -&gt; u.<span class="syntax-function">getStatus</span>() == <span class="syntax-type">AccountStatus</span>.ACTIVE
+                    &amp;&amp; u.<span class="syntax-function">getCredentialsVersion</span>() == number.<span class="syntax-function">intValue</span>())
+          .<span class="syntax-function">isPresent</span>();
+  <span class="syntax-keyword">return</span> valid ? <span class="syntax-type">OAuth2TokenValidatorResult</span>.<span class="syntax-function">success</span>()
+      : <span class="syntax-type">OAuth2TokenValidatorResult</span>.<span class="syntax-function">failure</span>(<span class="syntax-keyword">new</span> <span class="syntax-type">OAuth2Error</span>(<span class="syntax-string">"invalid_token"</span>, <span class="syntax-string">"Sign in again."</span>, <span class="syntax-keyword">null</span>));
+};</div>
+            <div class="box" style="margin-top: 8px;">
+              <h4>Garanties de sécurité</h4>
+              <ul>
+                <li><strong>Stateless HS256 :</strong> aucune session serveur ; invalidation immédiate des anciens jetons après changement de mot de passe ou suspension via <code>credentialsVersion</code> et <code>AccountStatus</code>.</li>
+                <li><strong>Mots de passe :</strong> hachage <code>BCryptPasswordEncoder(12)</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · MongoDB &amp; Sécurité</span>
+        <span>Slide 11 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: PERSISTANCE GRIDFS, PAIEMENT SPARKS & UX -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>11</span>Persistance des Photos (GridFS) &amp; Améliorations UX</h2>
+        <div class="slide-category">Section 5 · Fiabilité &amp; UX</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div>
+            <div class="code-box"><span class="syntax-comment">// backend/.../service/MediaStorageService.java &amp; UploadsController.java</span>
+<span class="syntax-keyword">public</span> <span class="syntax-type">String</span> <span class="syntax-function">store</span>(<span class="syntax-type">MultipartFile</span> file) {
+  <span class="syntax-type">String</span> storedName = <span class="syntax-type">UUID</span>.<span class="syntax-function">randomUUID</span>() + <span class="syntax-string">"."</span> + extension;
+  gridFsTemplate.<span class="syntax-function">store</span>(file.<span class="syntax-function">getInputStream</span>(), storedName, contentType);
+  <span class="syntax-keyword">return</span> <span class="syntax-string">"/uploads/"</span> + storedName;
+}
+
+<span class="syntax-annotation">@GetMapping</span>(<span class="syntax-string">"/uploads/{filename:.+}"</span>)
+<span class="syntax-keyword">public</span> <span class="syntax-type">ResponseEntity</span>&lt;<span class="syntax-type">Resource</span>&gt; <span class="syntax-function">serve</span>(<span class="syntax-annotation">@PathVariable</span> <span class="syntax-type">String</span> filename) {
+  <span class="syntax-type">StoredMedia</span> media = storage.<span class="syntax-function">load</span>(filename);
+  <span class="syntax-keyword">return</span> <span class="syntax-type">ResponseEntity</span>.<span class="syntax-function">ok</span>()
+      .<span class="syntax-function">cacheControl</span>(<span class="syntax-type">CacheControl</span>.<span class="syntax-function">maxAge</span>(<span class="syntax-number">365</span>, <span class="syntax-type">TimeUnit</span>.DAYS).<span class="syntax-function">cachePublic</span>())
+      .<span class="syntax-function">body</span>(media.<span class="syntax-function">resource</span>());
+}</div>
+            <div class="warning">
+              <strong>Problème résolu en production :</strong> sur Render, le disque du conteneur est éphémère (les photos téléversées disparaissaient à chaque redémarrage). La migration vers <strong>MongoDB GridFS</strong> garantit la conservation permanente des images et vidéos.
+            </div>
+          </div>
+          <div class="box">
+            <h4>Améliorations UX &amp; Corrections finales</h4>
+            <ul>
+              <li><strong>Simulation Sparks par carte (Web &amp; Mobile) :</strong> raccordement de <code>CreditsPage.jsx</code> à <code>CardPaymentModal.jsx</code> (identique à <code>card_payment_dialog.dart</code> sur Mobile) avec contrôle de Luhn, expiration <code>MM/YY</code>, CVV et nom sur la carte.</li>
+              <li><strong>Retour sonore sur les réactions :</strong> ajout de <code>sound.js</code> (Web Audio API sans dépendance externe) dans <code>ReactionButtons.jsx</code> et <code>SystemSound.play(SystemSoundType.click)</code> + haptique dans <code>post_actions_bar.dart</code>.</li>
+              <li><strong>Traduction complète FR / EN :</strong> complétion des clés manquantes dans <code>frontend-web/src/i18n/fr.js</code> et <code>frontend-mobile/lib/config/strings.dart</code> (22 nouvelles entrées).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · GridFS &amp; Améliorations UX</span>
+        <span>Slide 12 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: JUSTIFICATION DE LA STACK TECHNIQUE -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>12</span>Pourquoi ce choix de Stack Technique ?</h2>
+        <div class="slide-category">Section 6 · Choix techniques</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="box">
+            <h4>Back-end : Java 17 + Spring Boot 3.4.2</h4>
+            <ul>
+              <li><strong>Contrat d'API strict :</strong> Java 17 apporte les <code>record</code> pour les DTOs immuables, éliminant les erreurs de sérialisation.</li>
+              <li><strong>Sécurité native :</strong> Spring Security OAuth2 Resource Server gère la validation JWT HS256 et les rôles <code>USER</code>/<code>ADMIN</code> de manière standardisée.</li>
+              <li><strong>Portabilité Docker :</strong> un seul fichier <code>app.jar</code> compilé par Maven s'exécute à l'identique en local et sur Render.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>Base de données : MongoDB 8.0 + GridFS</h4>
+            <ul>
+              <li><strong>Modèle orienté document :</strong> adapté aux objets riches (publications avec tableaux de médias, badges, tâches d'équipe, transactions) sans migrations SQL complexes.</li>
+              <li><strong>Stockage unifié :</strong> GridFS stocke les fichiers binaires dans la même base Atlas, évitant de gérer un service S3/Cloudinary séparé.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>Front-end Web : React 19 + Webpack 5</h4>
+            <ul>
+              <li><strong>Maîtrise du build :</strong> Webpack 5 gère Babel, l'extraction CSS, la copie des assets statiques et l'injection de <code>process.env.API_URL</code> lors du déploiement Vercel.</li>
+              <li><strong>Modularité :</strong> séparation claire entre hooks (<code>useAsync</code>, <code>useSubmit</code>, <code>usePost</code>) et composants UI, avec internationalisation <code>i18next</code>.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>Mobile : Flutter 3 (Dart) + Provider</h4>
+            <ul>
+              <li><strong>Performance native Android :</strong> rendu fluide, accès natif à la galerie (<code>image_picker</code>) et retour haptique/sonore.</li>
+              <li><strong>Multi-cibles sans modifier le code :</strong> <code>app_config.dart</code> bascule automatiquement entre émulateur (<code>10.0.2.2:8080</code>) et serveur Cloud via <code>--dart-define=API_URL</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Justification de la Stack</span>
+        <span>Slide 13 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: BESOINS NON FONCTIONNELS -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>13</span>Besoins Non Fonctionnels (Qualité &amp; Contraintes)</h2>
+        <div class="slide-category">Section 7 · Besoins non fonctionnels</div>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th>Besoin</th>
+              <th>Objectif</th>
+              <th>Mesures implémentées</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sécurité</strong></td>
+              <td>Protéger les comptes, les routes Admin et les données</td>
+              <td>JWT HS256 stateless avec <code>credentialsVersion</code>, BCrypt (coût 12), contrôle strict <code>requireAdmin()</code> sur <code>/api/admin/**</code>, CORS limité au domaine Vercel, <em>rate limiting</em> sur l'authentification.</td>
+            </tr>
+            <tr>
+              <td><strong>Fiabilité &amp; Persistance</strong></td>
+              <td>Zéro perte de données ni de photos en Cloud</td>
+              <td>Cluster MongoDB Atlas répliqué (AWS Paris) + stockage GridFS (<code>MediaStorageService</code>) garantissant la survie des médias aux redémarrages de Render.</td>
+            </tr>
+            <tr>
+              <td><strong>Performance</strong></td>
+              <td>Temps de réponse rapide Web &amp; Mobile</td>
+              <td>Pagination serveur sur le fil, les signalements, les membres et les idées ; en-têtes <code>Cache-Control: public, max-age=31536000</code> sur <code>/uploads/**</code> et assets hashés Webpack.</td>
+            </tr>
+            <tr>
+              <td><strong>Maintenabilité</strong></td>
+              <td>Faciliter l'intégration de l'équipe et les évolutions</td>
+              <td>Architecture en couches, client API unique (<code>api.js</code> / <code>bright_ideas_api.dart</code>), tests unitaires JUnit/Mockito et Flutter test.</td>
+            </tr>
+            <tr>
+              <td><strong>Accessibilité &amp; I18n</strong></td>
+              <td>Application utilisable par tous, en FR et EN</td>
+              <td>Traduction bilingue complète (<code>fr.js</code>, <code>strings.dart</code>), mode clair/sombre, attributs ARIA (<code>role="progressbar"</code>, <code>aria-pressed</code>) et feedback sonore/haptique.</td>
+            </tr>
+            <tr>
+              <td><strong>Portabilité &amp; Déploiement</strong></td>
+              <td>Déploiement reproductible sans changer le code source</td>
+              <td>Externalisation de toute configuration (<code>MONGODB_URI</code>, <code>API_URL</code>, <code>CORS_ALLOWED_ORIGINS</code>, <code>JWT_SECRET</code>), <code>vercel.json</code> et <code>backend/Dockerfile</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Besoins Non Fonctionnels</span>
+        <span>Slide 14 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: CONFIGURATION CLOUD VERCEL, RENDER & MONGODB -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>14</span>Configuration Cloud : Vercel, Render &amp; MongoDB Atlas</h2>
+        <div class="slide-category">Section 8 · Configuration Cloud</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div>
+            <div class="code-box"><span class="syntax-comment">// vercel.json (racine du dépôt GitHub Hatemmanaiofficiel/bright-ideas-app)</span>
+{
+  <span class="syntax-string">"installCommand"</span>: <span class="syntax-string">"npm --prefix frontend-web install"</span>,
+  <span class="syntax-string">"buildCommand"</span>: <span class="syntax-string">"npm --prefix frontend-web run build"</span>,
+  <span class="syntax-string">"outputDirectory"</span>: <span class="syntax-string">"frontend-web/dist"</span>,
+  <span class="syntax-string">"rewrites"</span>: [{ <span class="syntax-string">"source"</span>: <span class="syntax-string">"/(.*)"</span>, <span class="syntax-string">"destination"</span>: <span class="syntax-string">"/index.html"</span> }]
+}</div>
+            <div class="code-box" style="margin-top: 7px;"><span class="syntax-comment"># backend/Dockerfile (déploiement Docker sur Render)</span>
+<span class="syntax-keyword">FROM</span> maven:3.9-eclipse-temurin-17 <span class="syntax-keyword">AS</span> build
+<span class="syntax-keyword">WORKDIR</span> /app
+<span class="syntax-keyword">COPY</span> pom.xml .
+<span class="syntax-keyword">RUN</span> mvn dependency:go-offline -B
+<span class="syntax-keyword">COPY</span> src ./src
+<span class="syntax-keyword">RUN</span> mvn package -DskipTests -B
+
+<span class="syntax-keyword">FROM</span> eclipse-temurin:17-jre-alpine
+<span class="syntax-keyword">COPY</span> --from=build /app/target/*.jar app.jar
+<span class="syntax-keyword">EXPOSE</span> 8080
+<span class="syntax-keyword">ENTRYPOINT</span> [<span class="syntax-string">"java"</span>, <span class="syntax-string">"-jar"</span>, <span class="syntax-string">"app.jar"</span>]</div>
+          </div>
+          <div class="box">
+            <h4>Configuration des 3 briques Cloud</h4>
+            <ul>
+              <li><strong>MongoDB Atlas (<code>Cluster0</code> — AWS Paris <code>eu-west-3</code>) :</strong>
+                <ul>
+                  <li>Tier M0 Free, MongoDB 8.0, base <code>bright_ideas</code>.</li>
+                  <li>Utilisateur DB dédié + règle Network Access <code>0.0.0.0/0</code> pour les IP dynamiques de Render.</li>
+                </ul>
+              </li>
+              <li><strong>Render (<code>https://bright-ideas-app.onrender.com</code>) :</strong>
+                <ul>
+                  <li>Root Directory : <code>backend</code> · Runtime : Docker.</li>
+                  <li>Variables : <code>MONGODB_URI</code>, <code>CORS_ALLOWED_ORIGINS=https://bright-ideas-app.vercel.app</code>, <code>FRONTEND_URL=https://bright-ideas-app.vercel.app</code>, <code>JWT_SECRET</code>, <code>DEMO_PASSWORD</code>, <code>SEED_DEMO_DATA=true</code>.</li>
+                </ul>
+              </li>
+              <li><strong>Vercel (<code>https://bright-ideas-app.vercel.app</code>) :</strong>
+                <ul>
+                  <li>Variable d'environnement Production : <code>API_URL=https://bright-ideas-app.onrender.com/api</code>.</li>
+                  <li>Déploiement continu sur chaque push GitHub <code>main</code>.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Configuration Vercel, Render &amp; MongoDB</span>
+        <span>Slide 15 / 16</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: LIVRABLE FINAL, TESTS & CONCLUSION -->
+    <section class="slide">
+      <div class="slide-header">
+        <h2 class="slide-title"><span>15</span>Livrable Final (<code>Bright-Ideas-Final</code>), Tests &amp; Conclusion</h2>
+        <div class="slide-category">Conclusion</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="box">
+            <h4>Contenu du livrable <code>Bright-Ideas-Final</code></h4>
+            <ul>
+              <li><code>backend/</code> : code source Java 17/Spring Boot, <code>Dockerfile</code>, ressources statiques.</li>
+              <li><code>frontend-web/</code> : code React 19, Webpack, i18n FR/EN, <code>vercel.json</code>.</li>
+              <li><code>frontend-mobile/</code> : projet Flutter Android complet (<code>pubspec.yaml</code>, 20 écrans, widgets, tests).</li>
+              <li>Fichiers racine : <code>vercel.json</code>, <code>docker-compose.yml</code>, <code>.env.example</code>, <code>README.md</code>, <code>HOW_TO_RUN_MOBILE.md</code>.</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>Vérifications &amp; Perspectives</h4>
+            <ul>
+              <li><strong>Tests &amp; Builds vérifiés :</strong> <code>CreditsServiceTest</code> (23/23), <code>FeedRankingTest</code> (5/5), build Webpack production (<code>dist/</code>), compilation JAR Maven et exécution sur émulateur Android.</li>
+              <li><strong>Services en ligne :</strong> Vercel (<code>200 OK</code>) et Render + Atlas (<code>200 OK</code>) synchronisés pour Web et Mobile.</li>
+              <li><strong>Perspectives :</strong> désactiver <code>DEV_ADMIN</code> / <code>SEED_DEMO_DATA</code> en production réelle, ajouter du code-splitting <code>React.lazy</code> et corriger le mock Mockito de <code>BadgeServiceTest</code>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="code-box" style="margin-top: 8px;"><span class="syntax-comment"># Exécution ou compilation Android connectée au back-end Cloud Render</span>
+cd Bright-Ideas-Final/frontend-mobile
+flutter pub get
+flutter run -d emulator-5554 --dart-define=API_URL=https://bright-ideas-app.onrender.com/api
+flutter build apk --release --dart-define=API_URL=https://bright-ideas-app.onrender.com/api</div>
+        <div class="note" style="text-align: center; font-size: 9.2pt;">
+          <strong>Merci pour votre attention !</strong> · Application Web en ligne : <strong>https://bright-ideas-app.vercel.app</strong>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Bright Ideas · Livrable Final &amp; Conclusion</span>
+        <span>Slide 16 / 16</span>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
